@@ -1,0 +1,39 @@
+1. So sánh
+@RestControllerAdvice
+- Phạm vi hoạt động: Tầng web /  Controller
+- Mục đích: Trả về HTTP Response
+- Can thiệp JSON Response: có
+- Tùy chỉnh Status code : có
+- Ghi log ngầm: hạn chế
+- Phuf hợp bảo mật
+
+@AfterThrowing
+- Phạm vi hoạt động: Tầng service /  business
+- Mục đích: Audit log
+- Can thiệp JSON Response: không
+- Tùy chỉnh Status code : không
+- Ghi log ngầm: rất tốt
+- Phù hợp bảo mật
+
+2.Lựa chọn công cụ phù hợp
+Dùng @RestControllerAdvice để:
+- gom lỗi toàn cục
+- trả JSON chuẩn
+- trả status code
+
+Dùng @AfterThrowing để:
+- ghi log bí mật
+- audit hệ thống
+- theo dõi lỗi tầng service
+- debug
+
+3. Tại sao nên kết hợp cả hai?
+
+Nếu chỉ dùng:
+@RestControllerAdvice:
+client đẹp
+nhưng thiếu audit log nội bộ
+
+@AfterThrowing:
+log tốt
+nhưng không điều khiển được HTTP response
